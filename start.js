@@ -1,7 +1,7 @@
 module.exports = async (kernel) => {
   // Allocate the next available port so multiple apps never collide.
   // camofox-browser defaults to 9377, which we deliberately do not rely on.
-  const PORT = await kernel.port()
+  const PORT = await require('./port.js')()
   return {
     // daemon: true keeps the shell (and the server process) alive after the
     // run array finishes. Mandatory for launching servers.
