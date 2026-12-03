@@ -28,7 +28,8 @@ link to the interactive API docs.
 Handled for you by Pinokio — listed only so you know what is being used:
 
 - **Node.js >= 22** — Pinokio ships Node 24, so nothing extra is installed.
-- **~300 MB of disk** for the Camoufox browser binary, plus ~200 MB for `node_modules`.
+- **Disk space** for the Camoufox browser binary, about 1.3 GB to download (2.4 GB unpacked on
+  macOS), plus ~50 MB for its GeoIP database and ~100 MB for `node_modules`.
 - Works on Windows, macOS, and Linux. On Linux the server additionally uses Xvfb for a virtual
   display; on Windows and macOS it runs fully headless.
 
@@ -39,7 +40,7 @@ Handled for you by Pinokio — listed only so you know what is being used:
 | **Install** | Clones the repo into `app/`, runs `npm install`, and downloads the Camoufox browser binary. First run takes a few minutes. |
 | **Start** | Launches the server. When it is up, an **Open Web UI** tab appears. |
 | **Open Web UI** | Opens the interactive API documentation at `/docs`. |
-| **Update** | Pulls the latest launcher and app code, then re-installs dependencies. |
+| **Update** | Pulls the latest launcher and app code, then re-installs dependencies and re-checks the Camoufox browser binary. |
 | **Reset** | Deletes `app/` so you can install from scratch. |
 
 To stop the server, use Pinokio's built-in stop control on the running script — there is no separate
@@ -47,8 +48,10 @@ stop script.
 
 ### Finding your port
 
-The launcher does **not** use the upstream default port 9377. Pinokio assigns the next free port at
-launch so this app never collides with anything else you are running. The actual port appears:
+The launcher does **not** use the upstream default port 9377. On first start it picks a free port,
+saves it in `port.txt`, and reuses it on every start after that, so the URL stays the same between
+launches. A new port is picked only if the saved one is taken by something else; delete `port.txt`
+to force a fresh pick. The actual port appears:
 
 - in the **Open Web UI** link (`http://127.0.0.1:<port>/docs/`), and
 - in the terminal, in the startup log line:
@@ -265,11 +268,13 @@ waits for its `"msg":"server started"` line. Check the terminal — if you see
 `browser pre-warm aborted: Camoufox binaries are not installed`, the browser binary did not
 download. Re-run **Install**, or run `npx camoufox-js fetch` inside `app/`.
 
-**Port already in use.** Should not happen — Pinokio allocates a free port each launch. If you see
-`{"level":"error","msg":"port in use"}`, stop the script and start it again.
+**Port already in use.** The launcher reuses the port saved in `port.txt`. If an earlier Camofox
+instance is still holding it, you will see `{"level":"error","msg":"port in use"}`: stop every
+running copy and start again. If something else has taken the port, the launcher picks a new one
+automatically; delete `port.txt` to force a fresh pick.
 
 **Reset did not free much disk space.** `Reset` removes `app/`, but the Camoufox browser binary
-lives in a shared OS cache outside this folder and is left in place on purpose — it is ~300 MB and
+lives in a shared OS cache outside this folder and is left in place on purpose — it is over 1 GB and
 slow to re-download. To remove it manually:
 
 | OS | Path |

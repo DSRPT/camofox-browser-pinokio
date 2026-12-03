@@ -8,6 +8,8 @@ venv
 ~*
 /logs/
 /cache/
+# Per-machine port chosen by port.js on first start.
+/port.txt
 # AI agent instruction files and build specs - never publish these.
 # Covers every root-level markdown file except the documentation.
 /*.md

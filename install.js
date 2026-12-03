@@ -14,7 +14,7 @@ module.exports = {
     },
     // Install dependencies.
     // The upstream `postinstall` script runs here and downloads the Camoufox
-    // browser binary (~300MB) into the OS cache folder.
+    // browser binary (~1.3GB download) into the OS cache folder.
     {
       method: "shell.run",
       params: {
@@ -29,7 +29,8 @@ module.exports = {
     },
     // Safety net: the upstream postinstall always exits 0, even when the
     // browser binary download fails. This step surfaces such a failure loudly.
-    // It is a no-op when the binary is already cached.
+    // When the cached binary is the latest release it downloads nothing but
+    // refreshes the ~50MB GeoIP database.
     {
       method: "shell.run",
       params: {
